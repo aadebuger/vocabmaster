@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 - VocabMaster 词力大师</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --paper: #fafaf8;
+            --accent3: #6366f1;
+            --green: #10b981;
+            --glass: rgba(255,255,255,0.72);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans SC', sans-serif; background: var(--paper); color: var(--ink); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 2rem;
+        }
+        nav .inner {
+            max-width: 1100px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between; height: 64px;
+        }
+        nav .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent3), #e84545);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        nav .links a {
+            text-decoration: none; color: var(--ink); font-size: 0.9rem;
+            margin-left: 2rem; opacity: 0.7; transition: opacity 0.2s;
+        }
+        nav .links a:hover { opacity: 1; }
+
+        .page-header {
+            padding: 8rem 2rem 3rem; text-align: center;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16,185,129,0.06), transparent);
+        }
+        .page-header h1 {
+            font-family: 'Outfit', sans-serif; font-size: 2.4rem; font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .page-header p { font-size: 1.05rem; color: #666; }
+        .page-header .date { font-size: 0.85rem; color: #999; margin-top: 0.5rem; }
+
+        .content {
+            max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(99,102,241,0.06));
+            border: 1px solid rgba(16,185,129,0.15);
+            border-radius: 16px; padding: 2rem; margin-bottom: 3rem;
+            text-align: center;
+        }
+        .highlight-box .shield { font-size: 3rem; margin-bottom: 0.8rem; }
+        .highlight-box h2 { font-size: 1.2rem; color: var(--green); margin-bottom: 0.5rem; }
+        .highlight-box p { font-size: 0.95rem; color: #555; }
+
+        .section { margin-bottom: 2.5rem; }
+        .section h2 {
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 1rem; padding-bottom: 0.6rem;
+            border-bottom: 2px solid rgba(16,185,129,0.15);
+            color: var(--ink);
+        }
+        .section p, .section li {
+            font-size: 0.95rem; color: #444; line-height: 1.8;
+        }
+        .section p { margin-bottom: 0.8rem; }
+        .section ul {
+            list-style: none; padding: 0;
+        }
+        .section li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+        }
+        .section li::before {
+            content: '✓'; position: absolute; left: 0;
+            color: var(--green); font-weight: 700;
+        }
+
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 1rem 0;
+        }
+        .data-table th, .data-table td {
+            text-align: left; padding: 0.8rem 1rem;
+            font-size: 0.92rem; border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .data-table th {
+            background: rgba(16,185,129,0.06); font-weight: 600;
+        }
+        .tag-yes {
+            display: inline-block; background: rgba(16,185,129,0.12);
+            color: var(--green); font-size: 0.8rem; font-weight: 600;
+            padding: 0.2rem 0.6rem; border-radius: 6px;
+        }
+        .tag-no {
+            display: inline-block; background: rgba(239,68,68,0.08);
+            color: #ef4444; font-size: 0.8rem; font-weight: 600;
+            padding: 0.2rem 0.6rem; border-radius: 6px;
+        }
+
+        .note-box {
+            background: rgba(99,102,241,0.05);
+            border-left: 3px solid var(--accent3);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.5rem; margin: 1rem 0;
+        }
+        .note-box p { font-size: 0.9rem; color: #555; margin: 0; }
+
+        footer {
+            padding: 3rem 2rem; text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        footer .links a {
+            text-decoration: none; color: #888; font-size: 0.9rem; margin: 0 1rem;
+        }
+        footer .copy { font-size: 0.8rem; color: #bbb; margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="inner">
+        <a href="index.html" class="logo">VocabMaster</a>
+        <div class="links">
+            <a href="index.html">首页</a>
+            <a href="support.html">支持</a>
+            <a href="privacy.html">隐私</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>🔒 隐私政策</h1>
+    <p>VocabMaster 词力大师 隐私保护声明</p>
+    <div class="date">生效日期：2026年3月1日 &nbsp;|&nbsp; 最后更新：2026年2月27日</div>
+</div>
+
+<div class="content">
+
+    <div class="highlight-box">
+        <div class="shield">🛡️</div>
+        <h2>我们不收集您的任何个人数据</h2>
+        <p>VocabMaster 将您的隐私放在首位。所有学习数据仅存储在您的设备本地，不会上传到任何服务器。</p>
+    </div>
+
+    <div class="section">
+        <h2>一、概述</h2>
+        <p>VocabMaster（词力大师）是一款英语词汇学习应用程序。本隐私政策旨在说明我们如何处理您在使用本应用时可能涉及的信息。我们深知隐私的重要性，尤其本应用的用户群体可能包括未成年学生，因此我们采取了最严格的隐私保护措施。</p>
+    </div>
+
+    <div class="section">
+        <h2>二、数据收集与使用</h2>
+        <p>下表详细列出了本应用涉及的所有数据类型及其处理方式：</p>
+        <table class="data-table">
+            <tr>
+                <th>数据类型</th>
+                <th>用途</th>
+                <th>存储位置</th>
+                <th>是否上传</th>
+            </tr>
+            <tr>
+                <td>学习进度</td>
+                <td>记录单词掌握状态、学习天数</td>
+                <td>设备本地</td>
+                <td><span class="tag-no">否</span></td>
+            </tr>
+            <tr>
+                <td>自选词库</td>
+                <td>保存OCR识别添加的单词</td>
+                <td>设备本地</td>
+                <td><span class="tag-no">否</span></td>
+            </tr>
+            <tr>
+                <td>语音数据</td>
+                <td>语音识别（实时处理，不存储）</td>
+                <td>不存储</td>
+                <td><span class="tag-no">否</span></td>
+            </tr>
+            <tr>
+                <td>相机数据</td>
+                <td>OCR文字识别（实时处理，不存储）</td>
+                <td>不存储</td>
+                <td><span class="tag-no">否</span></td>
+            </tr>
+            <tr>
+                <td>翻译文本</td>
+                <td>中英互译（iOS系统离线处理）</td>
+                <td>不存储</td>
+                <td><span class="tag-no">否</span></td>
+            </tr>
+            <tr>
+                <td>TTS语音请求</td>
+                <td>Edge TTS文字转语音</td>
+                <td>本地缓存</td>
+                <td><span class="tag-yes">文本内容</span></td>
+            </tr>
+        </table>
+
+        <div class="note-box">
+            <p><strong>关于 Edge TTS：</strong>当使用 Edge TTS 语音合成功能时，需要将待朗读的文本发送至微软 Edge TTS 服务生成语音。发送的内容仅为英语单词和例句文本，不包含任何个人信息。生成的语音文件会缓存在设备本地以提升体验。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>三、我们不做的事情</h2>
+        <ul>
+            <li>不收集任何个人身份信息（姓名、邮箱、手机号等）</li>
+            <li>不要求用户注册或登录</li>
+            <li>不使用任何第三方分析或追踪SDK</li>
+            <li>不投放任何广告</li>
+            <li>不与任何第三方共享数据</li>
+            <li>不进行用户行为分析或画像</li>
+            <li>不使用 Cookies 或类似追踪技术</li>
+            <li>不收集设备标识符（IDFA、IDFV等）</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>四、设备权限</h2>
+        <p>本应用可能请求以下设备权限，所有权限均为可选，拒绝不影响基本功能：</p>
+        <table class="data-table">
+            <tr><th>权限</th><th>用途</th><th>何时请求</th></tr>
+            <tr>
+                <td>🎤 麦克风</td>
+                <td>语音识别，用于发音练习和中英翻译输入</td>
+                <td>首次使用语音功能时</td>
+            </tr>
+            <tr>
+                <td>📷 相机</td>
+                <td>OCR拍照识别英文单词</td>
+                <td>首次使用拍照识词时</td>
+            </tr>
+            <tr>
+                <td>🗣️ 语音识别</td>
+                <td>将语音转换为文字</td>
+                <td>首次使用语音功能时</td>
+            </tr>
+        </table>
+        <p style="margin-top:1rem;">所有语音和图像数据均在设备本地实时处理，处理完毕后立即释放，不会存储或上传。</p>
+    </div>
+
+    <div class="section">
+        <h2>五、儿童隐私保护</h2>
+        <p>VocabMaster 适用于所有年龄段的用户，包括 13 岁以下的儿童。由于我们不收集任何个人信息，本应用完全符合《儿童在线隐私保护法》(COPPA) 及相关法规的要求。</p>
+        <p>我们特别承诺：</p>
+        <ul>
+            <li>不向儿童收集任何个人信息</li>
+            <li>不包含任何社交功能或用户间通讯</li>
+            <li>不包含任何外部链接或应用内购买</li>
+            <li>所有内容均为教育目的，适合所有年龄段</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>六、数据安全</h2>
+        <p>所有学习数据存储在设备本地的 UserDefaults 和应用沙盒中，受 iOS 系统级别安全保护。应用之间相互隔离，其他应用无法访问 VocabMaster 的数据。</p>
+        <p>卸载应用将永久删除所有本地数据。建议通过 iCloud 定期备份设备以防数据丢失。</p>
+    </div>
+
+    <div class="section">
+        <h2>七、第三方服务</h2>
+        <p>本应用仅使用以下系统级框架和服务：</p>
+        <table class="data-table">
+            <tr><th>服务</th><th>提供方</th><th>用途</th><th>数据传输</th></tr>
+            <tr>
+                <td>Speech Framework</td>
+                <td>Apple</td>
+                <td>语音识别</td>
+                <td>设备端处理</td>
+            </tr>
+            <tr>
+                <td>Translation Framework</td>
+                <td>Apple</td>
+                <td>离线翻译</td>
+                <td>设备端处理</td>
+            </tr>
+            <tr>
+                <td>Vision Framework</td>
+                <td>Apple</td>
+                <td>OCR文字识别</td>
+                <td>设备端处理</td>
+            </tr>
+            <tr>
+                <td>Edge TTS</td>
+                <td>Microsoft</td>
+                <td>文字转语音</td>
+                <td>发送文本，接收音频</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>八、隐私政策变更</h2>
+        <p>如果我们对本隐私政策进行重大修改，将在应用更新时通知用户，并在本页面更新修改内容和日期。建议您定期查看本页面以了解最新的隐私保护措施。</p>
+    </div>
+
+    <div class="section">
+        <h2>九、联系我们</h2>
+        <p>如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：</p>
+        <p style="margin-top:1rem;">
+            📧 邮箱：<a href="mailto:privacy@vocabmaster.app" style="color:var(--accent3);">privacy@vocabmaster.app</a>
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <div class="links">
+        <a href="index.html">首页</a>
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+    </div>
+    <div class="copy">© 2026 VocabMaster 词力大师. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

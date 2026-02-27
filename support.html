@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术支持 - VocabMaster 词力大师</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --paper: #fafaf8;
+            --accent3: #6366f1;
+            --blue: #2563eb;
+            --glass: rgba(255,255,255,0.72);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans SC', sans-serif; background: var(--paper); color: var(--ink); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 2rem;
+        }
+        nav .inner {
+            max-width: 1100px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between; height: 64px;
+        }
+        nav .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent3), #e84545);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        nav .links a {
+            text-decoration: none; color: var(--ink); font-size: 0.9rem;
+            margin-left: 2rem; opacity: 0.7; transition: opacity 0.2s;
+        }
+        nav .links a:hover { opacity: 1; }
+
+        .page-header {
+            padding: 8rem 2rem 3rem; text-align: center;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.08), transparent);
+        }
+        .page-header h1 {
+            font-family: 'Outfit', sans-serif; font-size: 2.4rem; font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+        .page-header p { font-size: 1.05rem; color: #666; }
+
+        .content {
+            max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem;
+        }
+
+        .section { margin-bottom: 3rem; }
+        .section h2 {
+            font-size: 1.3rem; font-weight: 700;
+            margin-bottom: 1rem; padding-bottom: 0.6rem;
+            border-bottom: 2px solid rgba(99,102,241,0.15);
+            color: var(--accent3);
+        }
+
+        .faq-item {
+            background: #fff; border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem;
+            transition: box-shadow 0.2s;
+        }
+        .faq-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .faq-item h3 {
+            font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .faq-item p { font-size: 0.92rem; color: #555; line-height: 1.7; }
+
+        .contact-card {
+            background: linear-gradient(135deg, #1a1a2e, #2d2b55);
+            border-radius: 20px; padding: 2.5rem; color: #fff; text-align: center;
+        }
+        .contact-card h2 { color: #fff; border: none; font-size: 1.4rem; margin-bottom: 0.8rem; }
+        .contact-card p { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .contact-card a {
+            display: inline-block; background: #fff; color: var(--ink);
+            padding: 0.7rem 1.8rem; border-radius: 12px;
+            text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: transform 0.2s;
+        }
+        .contact-card a:hover { transform: translateY(-2px); }
+
+        .info-box {
+            background: rgba(99,102,241,0.06); border-left: 3px solid var(--accent3);
+            border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .info-box p { font-size: 0.92rem; color: #444; line-height: 1.6; }
+
+        .req-table {
+            width: 100%; border-collapse: collapse; margin-top: 0.5rem;
+        }
+        .req-table th, .req-table td {
+            text-align: left; padding: 0.7rem 1rem;
+            font-size: 0.92rem; border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .req-table th { background: rgba(99,102,241,0.06); font-weight: 600; }
+
+        footer {
+            padding: 3rem 2rem; text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        footer .links a {
+            text-decoration: none; color: #888; font-size: 0.9rem; margin: 0 1rem;
+        }
+        footer .copy { font-size: 0.8rem; color: #bbb; margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="inner">
+        <a href="index.html" class="logo">VocabMaster</a>
+        <div class="links">
+            <a href="index.html">首页</a>
+            <a href="support.html">支持</a>
+            <a href="privacy.html">隐私</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>📬 技术支持</h1>
+    <p>使用中遇到问题？我们随时为您提供帮助</p>
+</div>
+
+<div class="content">
+
+    <div class="section">
+        <h2>📱 系统要求</h2>
+        <table class="req-table">
+            <tr><th>项目</th><th>要求</th></tr>
+            <tr><td>操作系统</td><td>iOS 18.0 或更高版本</td></tr>
+            <tr><td>设备</td><td>iPhone / iPad</td></tr>
+            <tr><td>网络</td><td>Edge TTS 语音合成需要网络；翻译功能离线可用</td></tr>
+            <tr><td>存储空间</td><td>约 50MB（不含离线语言包）</td></tr>
+            <tr><td>权限</td><td>麦克风（语音识别）、相机（OCR拍照）</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>❓ 常见问题</h2>
+
+        <div class="faq-item">
+            <h3>🔊 为什么语音播放没有声音？</h3>
+            <p>请确保设备未处于静音模式（检查侧面静音开关）。Edge TTS 语音需要网络连接，请确认 Wi-Fi 或移动数据已开启。如果仍无声音，可在「设置」中尝试切换 TTS 语音引擎。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🌐 翻译功能显示"翻译失败"怎么办？</h3>
+            <p>翻译功能使用 iOS 系统离线翻译框架，首次使用需要下载语言包。请前往：<strong>设置 → 通用 → 翻译 → 已下载的语言</strong>，确保「简体中文」和「英语」已下载。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🎤 语音识别不准确？</h3>
+            <p>请在安静的环境中使用语音功能。说话时保持适当距离（20-30cm），语速适中。中文识别请使用普通话，英文识别建议清晰发音每个单词。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>📸 OCR拍照识别不出单词？</h3>
+            <p>请确保拍摄画面清晰、光线充足。尽量让文字水平，避免过度倾斜。OCR 对印刷体识别效果最佳，手写体可能识别率较低。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>📊 学习进度丢失了怎么办？</h3>
+            <p>学习进度保存在设备本地。卸载 App 会导致数据丢失。建议定期通过 iCloud 备份设备数据。未来版本将支持 iCloud 同步。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🔄 如何重置学习进度？</h3>
+            <p>进入「我的」页面，可以查看词库学习进度。目前支持按词库重置进度。如需完全重置，可卸载重装 App。</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🧩 九宫格复习怎么玩？</h3>
+            <p>系统播放单词发音，点击对应的中文释义方块即可消除。支持按掌握程度、词库等条件筛选复习范围，让复习更有针对性。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 使用技巧</h2>
+
+        <div class="info-box">
+            <p><strong>回译对比学习法：</strong>先在「中→英」区说中文，看到英文翻译后，再到「造句」区用自己的英文表达。系统会自动对比两次中文的相似度，帮助你检验语义理解是否准确。</p>
+        </div>
+        <div class="info-box">
+            <p><strong>卡拉OK + 听写组合：</strong>先用卡拉OK模式跟读几遍例句，熟悉后切换到听写模式，隐藏文字纯听力练习。这种方法对提高听力和拼写能力特别有效。</p>
+        </div>
+        <div class="info-box">
+            <p><strong>OCR 自选词库：</strong>在阅读英语课外书或做试卷时，用拍照功能识别生词，自动添加到自选词库。之后可以在学新词和九宫格中统一复习这些生词。</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📝 反馈与建议</h2>
+        <p style="font-size:0.95rem;color:#555;line-height:1.7;margin-bottom:1.5rem;">
+            我们非常重视每一位用户的反馈。如果您有功能建议、发现 Bug 或任何使用问题，欢迎通过以下方式联系我们：
+        </p>
+        <div class="contact-card">
+            <h2>联系开发者</h2>
+            <p>我们通常会在 24 小时内回复</p>
+            <a href="mailto:support@vocabmaster.app">📧 support@vocabmaster.app</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="links">
+        <a href="index.html">首页</a>
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+    </div>
+    <div class="copy">© 2026 VocabMaster 词力大师. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

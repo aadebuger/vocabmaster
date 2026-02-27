@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocabMaster 词力大师 - 智能英语词汇学习</title>
+    <meta name="description" content="VocabMaster词力大师，专为中国学生设计的英语词汇学习App。覆盖小学到高中核心词汇，融合AI翻译、语音识别、OCR识词等创新功能。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --paper: #fafaf8;
+            --accent: #e84545;
+            --accent2: #f59e0b;
+            --accent3: #6366f1;
+            --blue: #2563eb;
+            --green: #10b981;
+            --purple: #8b5cf6;
+            --glass: rgba(255,255,255,0.72);
+            --shadow: 0 8px 32px rgba(0,0,0,0.08);
+            --shadow-lg: 0 24px 64px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* === NAV === */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 0 2rem;
+        }
+        nav .inner {
+            max-width: 1100px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        nav .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800; font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent3), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        nav .links a {
+            text-decoration: none; color: var(--ink); font-size: 0.9rem;
+            margin-left: 2rem; opacity: 0.7; transition: opacity 0.2s;
+        }
+        nav .links a:hover { opacity: 1; }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.08), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(232,69,69,0.06), transparent);
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-content { position: relative; max-width: 720px; }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent3), var(--blue));
+            color: #fff; font-size: 0.8rem; font-weight: 500;
+            padding: 0.35rem 1rem; border-radius: 50px;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.6s ease both;
+        }
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem; color: #555; line-height: 1.7;
+            max-width: 560px; margin: 0 auto 2.5rem;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+        .hero-buttons {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.85rem 2rem; border-radius: 14px;
+            font-size: 1rem; font-weight: 600;
+            text-decoration: none; transition: all 0.25s;
+            cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--ink); color: #fff;
+            box-shadow: 0 4px 16px rgba(26,26,46,0.25);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,26,46,0.3); }
+        .btn-outline {
+            background: transparent; color: var(--ink);
+            border: 2px solid rgba(26,26,46,0.15);
+        }
+        .btn-outline:hover { border-color: var(--accent3); color: var(--accent3); }
+
+        /* === FEATURES === */
+        .features {
+            padding: 6rem 2rem;
+            max-width: 1100px; margin: auto;
+        }
+        .section-header {
+            text-align: center; margin-bottom: 4rem;
+        }
+        .section-header .tag {
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--accent3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+        }
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+        .feature-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent3), var(--accent));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .feature-card:hover::after { opacity: 1; }
+        .feature-icon {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .feature-card h3 {
+            font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem;
+        }
+        .feature-card p {
+            font-size: 0.92rem; line-height: 1.6; color: #666;
+        }
+
+        /* === LEVELS === */
+        .levels {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #f0f0ff 0%, var(--paper) 100%);
+        }
+        .levels-inner { max-width: 900px; margin: auto; }
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 3rem;
+        }
+        .level-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        .level-card:hover { border-color: var(--accent3); transform: scale(1.03); }
+        .level-card .emoji { font-size: 2.5rem; margin-bottom: 0.8rem; }
+        .level-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .level-card .sub { font-size: 0.85rem; color: #888; }
+
+        /* === TECH === */
+        .tech {
+            padding: 6rem 2rem;
+            max-width: 1100px; margin: auto;
+        }
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem; margin-top: 3rem;
+        }
+        .tech-item {
+            display: flex; align-items: flex-start; gap: 1rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .tech-item .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            margin-top: 6px; flex-shrink: 0;
+        }
+        .tech-item h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .tech-item p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+        /* === CTA === */
+        .cta {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        .cta-box {
+            max-width: 700px; margin: auto;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%);
+            border-radius: 28px;
+            padding: 4rem 3rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-box::before {
+            content: ''; position: absolute;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(232,69,69,0.3), transparent);
+            top: -100px; right: -80px;
+            border-radius: 50%;
+        }
+        .cta-box h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem; font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .cta-box p {
+            font-size: 1rem; opacity: 0.8;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .btn-white {
+            background: #fff; color: var(--ink);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+        .btn-white:hover { transform: translateY(-2px); }
+
+        /* === FOOTER === */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        footer .links { margin-bottom: 1rem; }
+        footer .links a {
+            text-decoration: none; color: #888;
+            font-size: 0.9rem; margin: 0 1rem;
+            transition: color 0.2s;
+        }
+        footer .links a:hover { color: var(--accent3); }
+        footer .copy { font-size: 0.8rem; color: #bbb; }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1; transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            nav .links a { margin-left: 1rem; font-size: 0.8rem; }
+            .cta-box { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="inner">
+        <div class="logo">VocabMaster</div>
+        <div class="links">
+            <a href="#features">功能</a>
+            <a href="#levels">词库</a>
+            <a href="support.html">支持</a>
+            <a href="privacy.html">隐私</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="badge">🎓 专为中国学生设计</div>
+        <h1>背单词，<span class="gradient">从此不再枯燥</span></h1>
+        <p>VocabMaster 词力大师融合AI翻译、语音识别、OCR识词、卡拉OK例句等创新功能，覆盖小学到高中全部核心词汇，让单词记忆科学高效。</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.11 7.05 7.2 8.68 7.18C9.96 7.16 11.18 8.05 11.97 8.05C12.76 8.05 14.25 6.97 15.82 7.14C16.46 7.17 18.25 7.4 19.4 9.1C19.3 9.17 17.18 10.42 17.2 13.01C17.23 16.11 19.88 17.14 19.91 17.15C19.88 17.22 19.5 18.53 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+                App Store 下载
+            </a>
+            <a href="#features" class="btn btn-outline">了解更多 ↓</a>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="section-header reveal">
+        <div class="tag">核心功能</div>
+        <h2>多维度学习，全方位记忆</h2>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(99,102,241,0.1)">🎤</div>
+            <h3>中英双向翻译练习</h3>
+            <p>说中文翻译成英文，说英文翻译成中文。系统自动回译对比，检测语义相似度，训练双语转换能力。</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(232,69,69,0.1)">🎵</div>
+            <h3>卡拉OK例句</h3>
+            <p>Edge TTS高品质语音，逐词高亮跟读。沉浸式听力训练，每个单词都能听清、看清、记住。</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(245,158,11,0.1)">✍️</div>
+            <h3>听写模式</h3>
+            <p>隐藏例句文字，锻炼纯听力理解。再配合语音识别评估发音，听说读写一体化训练。</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(16,185,129,0.1)">📸</div>
+            <h3>图片OCR识词</h3>
+            <p>拍照识别英文单词，自动匹配词库。课本、试卷、绘本里的生词，拍一拍就能学。</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(139,92,246,0.1)">🧩</div>
+            <h3>九宫格复习</h3>
+            <p>消除式趣味复习游戏，听发音选单词。支持多种筛选条件，让复习不再枯燥。</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feature-icon" style="background:rgba(37,99,235,0.1)">📊</div>
+            <h3>学习报告</h3>
+            <p>每日/每周学习数据统计，可视化进度跟踪。设定每日目标，养成良好学习习惯。</p>
+        </div>
+    </div>
+</section>
+
+<section class="levels" id="levels">
+    <div class="levels-inner">
+        <div class="section-header reveal">
+            <div class="tag">词库覆盖</div>
+            <h2>从小学到高中，一站式搞定</h2>
+        </div>
+        <div class="level-cards">
+            <div class="level-card reveal">
+                <div class="emoji">🌱</div>
+                <h3>二级·小学</h3>
+                <p class="sub">小学阶段核心词汇</p>
+            </div>
+            <div class="level-card reveal">
+                <div class="emoji">📘</div>
+                <h3>三级·初中</h3>
+                <p class="sub">中考必备词汇</p>
+            </div>
+            <div class="level-card reveal">
+                <div class="emoji">🎯</div>
+                <h3>3.5级·高中</h3>
+                <p class="sub">高考核心词汇</p>
+            </div>
+            <div class="level-card reveal">
+                <div class="emoji">✨</div>
+                <h3>自选词库</h3>
+                <p class="sub">OCR拍照自定义添加</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tech">
+    <div class="section-header reveal">
+        <div class="tag">技术亮点</div>
+        <h2>前沿技术，极致体验</h2>
+    </div>
+    <div class="tech-list">
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--accent3)"></div>
+            <div>
+                <h4>离线翻译</h4>
+                <p>基于iOS Translation框架，无需网络即可使用中英互译</p>
+            </div>
+        </div>
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--accent)"></div>
+            <div>
+                <h4>Edge TTS 语音</h4>
+                <p>微软级别语音合成，自然流畅，支持多种音色</p>
+            </div>
+        </div>
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--green)"></div>
+            <div>
+                <h4>语音识别</h4>
+                <p>中英双语实时识别，智能静默检测，精准反馈</p>
+            </div>
+        </div>
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--accent2)"></div>
+            <div>
+                <h4>NLP智能题目</h4>
+                <p>自然语言处理生成填空题，科学检验掌握程度</p>
+            </div>
+        </div>
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--purple)"></div>
+            <div>
+                <h4>隐私优先</h4>
+                <p>所有数据本地存储，不收集任何个人信息</p>
+            </div>
+        </div>
+        <div class="tech-item reveal">
+            <div class="dot" style="background:var(--blue)"></div>
+            <div>
+                <h4>丰富词条</h4>
+                <p>记忆技巧、常用搭配、易混词辨析、易错点一应俱全</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="cta-box reveal">
+        <h2>开始你的词汇进阶之旅</h2>
+        <p>免费下载 VocabMaster，让每一个单词都成为你的力量</p>
+        <a href="#" class="btn btn-white">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.11 7.05 7.2 8.68 7.18C9.96 7.16 11.18 8.05 11.97 8.05C12.76 8.05 14.25 6.97 15.82 7.14C16.46 7.17 18.25 7.4 19.4 9.1C19.3 9.17 17.18 10.42 17.2 13.01C17.23 16.11 19.88 17.14 19.91 17.15C19.88 17.22 19.5 18.53 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>
+            App Store 免费下载
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div class="links">
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+    </div>
+    <div class="copy">© 2026 VocabMaster 词力大师. All rights reserved.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 80);
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
